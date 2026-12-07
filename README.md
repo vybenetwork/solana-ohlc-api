@@ -48,7 +48,7 @@ Get from clone to running app in a few commands:
 
 ```bash
 git clone https://github.com/vybenetwork/solana-ohlc-api.git
-cd solana-ohlc-candlestick-data-api
+cd solana-ohlc-api
 npm install
 cp .env.example .env
 # Edit .env and set VYBE_API_KEY=your_api_key_here
@@ -269,7 +269,7 @@ All Vybe requests use a shared client (`src/api/index.ts`) with timeouts and err
 
 ```bash
 git clone https://github.com/vybenetwork/solana-ohlc-api.git
-cd solana-ohlc-candlestick-data-api
+cd solana-ohlc-api
 ```
 
 ### 2. Install dependencies
@@ -308,7 +308,7 @@ The console will print a **Cloudflare Tunnel URL** if supported.
 ## Project Structure
 
 ```text
-solana-ohlc-candlestick-data-api/
+solana-ohlc-api/
 ├── .env.example           # Copy to .env, fill in VYBE_API_KEY (and optional SOLANA_RPC_URL, PORT, TUNNEL)
 ├── .nvmrc                 # Node version (if present)
 ├── tsconfig.json          # TypeScript config for backend
