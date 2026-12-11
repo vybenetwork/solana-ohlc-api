@@ -1,0 +1,80 @@
+# Solana OHLC API
+
+> This file is the text of the site in one place. For the short index, use llms.txt.
+
+> Build Solana OHLC charts with the Vybe Solana API for SPL and Token-2022 tokens: resolutions, wick filters, backtesting exports and on-chain charting tools.
+
+# Solana OHLC API
+Source: https://solana-ohlc-api.vybenetwork.com/
+
+Build Solana OHLC charts with the Vybe Solana API for SPL and Token-2022 tokens: resolutions, wick filters, backtesting exports and on-chain charting tools.
+
+VybeTrade candles
+
+## Trade candles for a token or a market
+
+This free demo showcases the candle endpoints. It charts open, high, low, and close from Solana trades for a mint or one market. Set the resolution and gap filter, then page and export the candles that loaded.
+
+The trade tape under the chart uses the same mint, and program addresses are labeled from known program accounts beside each trade. A free API key on Vybe is enough to start. Paid plans raise the rate limit.
+
+### Endpoints Used:
+
+- Token OHLCV API `GET /v4/tokens/{mintAddress}/candles`
+
+- Market OHLCV API `GET /v4/markets/{marketAddress}/candles`
+
+- Historical Trades API `GET /v4/trades`
+
+- Token Details API `GET /v4/tokens/{mintAddress}`
+
+- Labeled Programs API `GET /v4/programs/labeled-program-accounts`
+
+### Token candles
+
+Open, high, low, and close built from trades for the token mint.
+
+### Market candles
+
+The same OHLC for one market address instead of the whole mint.
+
+### Resolution
+
+Pick a candle size, and drop close-to-open gaps for a tighter chart.
+
+### Trade tape
+
+Trades for the mint load under the chart, with program labels.
+
+Also answered here
+
+### Where do these candles come from?
+
+Token or market trade candles: Solana trade OHLC for that mint or market, ready to export.
+
+### How do I get a Vybe API key?
+
+Generate a free API key on Vybe. A free key starts your first calls. Paid plans raise the rate limit.
+
+### Is Token OHLCV on the free plan?
+
+Yes. The Free plan includes Token OHLCV, the lowest tier. A free key can call these candles.
+
+## Remote Filters
+
+## Token Stats & Metadata
+
+## Price Candlestick Chart
+
+## Rebuild From Trades
+
+### Per-quote mint (min/max size, spam filter)
+
+## Trades Summary
+
+### Programs (Top 5)
+
+### Markets / Pools (Top 5)
+
+### Quote mints (Top 5)
+
+## Trades
