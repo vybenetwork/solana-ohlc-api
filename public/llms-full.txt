@@ -9,7 +9,7 @@ Source: https://solana-ohlc-api.vybenetwork.com/
 
 Build Solana OHLC charts with the Vybe Solana API for SPL and Token-2022 tokens: resolutions, wick filters, backtesting exports and on-chain charting tools.
 
-VybeTrade candles
+Vybe Trade candles
 
 ## Trade candles for a token or a market
 
@@ -19,15 +19,15 @@ The trade tape under the chart uses the same mint, and program addresses are lab
 
 ### Endpoints Used:
 
-- Token OHLCV API `GET /v4/tokens/{mintAddress}/candles`
+- Token OHLCV API `GET /v4/tokens/{mintAddress}/candles``
 
-- Market OHLCV API `GET /v4/markets/{marketAddress}/candles`
+- Market OHLCV API `GET /v4/markets/{marketAddress}/candles``
 
-- Historical Trades API `GET /v4/trades`
+- Historical Trades API `GET /v4/trades``
 
-- Token Details API `GET /v4/tokens/{mintAddress}`
+- Token Details API `GET /v4/tokens/{mintAddress}``
 
-- Labeled Programs API `GET /v4/programs/labeled-program-accounts`
+- Labeled Programs API `GET /v4/programs/labeled-program-accounts``
 
 ### Token candles
 
