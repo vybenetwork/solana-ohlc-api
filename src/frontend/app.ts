@@ -3155,7 +3155,7 @@ async function onFetch(): Promise<void> {
     const N =
       candlesSource === 'full' || candlesSource === 'market'
         ? 1
-        : Math.min(20, Math.max(1, parseInt(String(candlesPagesInput?.value), 10) || 10));
+        : Math.min(5, Math.max(1, parseInt(String(candlesPagesInput?.value), 10) || 5));
     const pages = Array.from({ length: N }, (_, i) => pageFrom + i);
 
     let allTrades: VybeTrade[] = [];
