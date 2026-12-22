@@ -1068,8 +1068,10 @@ function buildTradesQueryForTable(pageOverride?: number): string {
   const params = buildTradesParamsBase();
   const limit = Number(limitSelect.value);
   if (Number.isFinite(limit)) params.set('limit', String(limit));
-  const page =
-    pageOverride != null ? Math.max(0, Math.trunc(pageOverride)) : Math.max(0, Math.trunc(Number(pageFromInput.value || '0')));
+  const page = Math.min(
+    4,
+    pageOverride != null ? Math.max(0, Math.trunc(pageOverride)) : Math.max(0, Math.trunc(Number(pageFromInput.value || '0')))
+  );
   params.set('page', String(page));
 
   const [sortField, sortDir] = (sortSelect.value || 'blockTime:desc').split(':');
@@ -3151,12 +3153,13 @@ async function onFetch(): Promise<void> {
       await refreshCandles();
     }
 
-    const pageFrom = parseIntOrUndefined(pageFromInput.value) ?? 0;
+    const maxTradePage = 4;
+    const pageFrom = Math.min(maxTradePage, parseIntOrUndefined(pageFromInput.value) ?? 0);
     const N =
       candlesSource === 'full' || candlesSource === 'market'
         ? 1
         : Math.min(5, Math.max(1, parseInt(String(candlesPagesInput?.value), 10) || 5));
-    const pages = Array.from({ length: N }, (_, i) => pageFrom + i);
+    const pages = Array.from({ length: N }, (_, i) => pageFrom + i).filter((page) => page <= maxTradePage);
 
     let allTrades: VybeTrade[] = [];
     for (let i = 0; i < pages.length; i++) {

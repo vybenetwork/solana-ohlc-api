@@ -183,6 +183,13 @@ app.get('/api/trades', async (req: Request, res: Response) => {
     const limit = limitRaw != null ? Math.min(Math.max(0, limitRaw), 1000) : 1000;
     const pageRaw = qNum(req, 'page');
     const page = pageRaw != null ? Math.max(0, Math.trunc(pageRaw)) : undefined;
+    // Pages are 0-indexed. Rebuilding candles from trades may use at most 5 trade pages.
+    const maxTradePage = 4;
+    if (page != null && page > maxTradePage) {
+      return res.status(400).json({
+        error: `page must be ${maxTradePage} or lower. This demo fetches at most 5 pages of trades.`,
+      });
+    }
 
     const marketAddress = q(req, 'marketAddress').trim();
 
